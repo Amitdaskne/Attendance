@@ -1,0 +1,6 @@
+{
+  "name": "Premium Attendance Portal",
+  "description": "A high-fidelity premium attendance management system with secure admin accounts creation, daily logs, one-click tap-in/tap-out mechanics, and custom date range PDF exporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

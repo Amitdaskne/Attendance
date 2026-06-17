@@ -1,0 +1,122 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "An employee or admin user in the system.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the user"
+        },
+        "username": {
+          "type": "string",
+          "description": "Lowercase username for login"
+        },
+        "password": {
+          "type": "string",
+          "description": "Password for authentication"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Readable display name of the user"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Profile picture URL"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["employee", "admin"],
+          "description": "User privilege role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of user creation"
+        }
+      },
+      "required": ["id", "username", "password", "displayName", "imageUrl", "role", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "An attendance log for checking in/out.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique record key"
+        },
+        "userId": {
+          "type": "string",
+          "description": "ID of the employee"
+        },
+        "username": {
+          "type": "string",
+          "description": "Lowercase username of the employee"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the employee"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Profile picture URL used for visual recognition"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of the attendance log"
+        },
+        "tapInTime": {
+          "type": "string",
+          "description": "Visual stamp time when employee tapped in"
+        },
+        "tapOutTime": {
+          "type": "string",
+          "description": "Visual stamp time when employee tapped out"
+        },
+        "workedDuration": {
+          "type": "string",
+          "description": "Duration string e.g. '8h 15m'"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["In Office", "Checked Out"],
+          "description": "Status of the shift"
+        }
+      },
+      "required": ["id", "userId", "username", "displayName", "imageUrl", "date", "status"]
+    },
+    "CloudinaryConfig": {
+      "title": "CloudinaryConfig",
+      "description": "Credentials for uploading to Cloudinary.",
+      "type": "object",
+      "properties": {
+        "cloudName": {
+          "type": "string",
+          "description": "Cloudinary Cloud Name"
+        },
+        "uploadPreset": {
+          "type": "string",
+          "description": "Cloudinary Unsigned Upload Preset"
+        }
+      },
+      "required": ["cloudName", "uploadPreset"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Global collection mapping user roles/profiles"
+    },
+    "attendance/{attendanceId}": {
+      "schema": "AttendanceRecord",
+      "description": "Tracking logs for employees"
+    },
+    "config/{configId}": {
+      "schema": "CloudinaryConfig",
+      "description": "Shared configurations such as Cloudinary credentials"
+    }
+  }
+}
